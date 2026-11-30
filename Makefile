@@ -27,11 +27,12 @@ help:
 	@echo "  make sync                 uv sync (runtime + dev)"
 	@echo "  make pre-commit-install   install git hooks (ruff)"
 	@echo
-	@echo Local DX:
-	@echo "  make db                   start Postgres only"
+	@echo Local DX \(needs Docker Desktop running\):
+	@echo "  make db                   start Postgres only \(port 5434\)"
 	@echo "  make migrate              alembic upgrade head"
 	@echo "  make migration m=\"msg\"   alembic revision --autogenerate"
 	@echo "  make dev                  uvicorn --reload on :8000"
+	@echo "  tip: use make db + make dev  OR  make up  — not both on :8000"
 	@echo "  make lint                 ruff check + format --check"
 	@echo "  make format               ruff format + check --fix"
 	@echo "  make mypy                 mypy strict on src/"
@@ -90,6 +91,7 @@ migration: sync
 	$(UV) run alembic revision --autogenerate -m "$(m)"
 
 db:
+	@docker info >/dev/null 2>&1 || (echo "Docker is not running — start Docker Desktop, then retry." && exit 1)
 	docker compose up -d db
 
 db-down:
@@ -100,6 +102,7 @@ db-down:
 # ------------------------------------------------------------------------------
 
 up:
+	@docker info >/dev/null 2>&1 || (echo "Docker is not running — start Docker Desktop, then retry." && exit 1)
 	docker compose up --build -d
 
 down:
