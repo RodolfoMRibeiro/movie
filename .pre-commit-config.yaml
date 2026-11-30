@@ -1,0 +1,12 @@
+# Staged Python only. mypy stays in `make mypy` / CI.
+# Install: uv sync --group dev && uv run pre-commit install
+# Skip:    git commit --no-verify
+default_install_hook_types: [pre-commit]
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.3
+    hooks:
+      # Format first so --fix on check sees a clean tree.
+      - id: ruff-format
+      - id: ruff-check
+        args: [--fix]
