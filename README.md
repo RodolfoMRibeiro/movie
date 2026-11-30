@@ -84,6 +84,18 @@ make dev
 make format    # ruff format + autofix
 make lint      # ruff check + format --check
 make mypy      # mypy --strict on src/
+make test      # pytest (SQLite in-memory)
+make test-cov  # pytest + coverage
+```
+
+## Tests
+
+```
+tests/
+  conftest.py              # SQLite engine + TestClient fixtures
+  unit/test_dtos.py        # pure Pydantic validation
+  modules/
+    health|genres|people|movies/
 ```
 
 ## Useful Make targets
@@ -92,6 +104,7 @@ make mypy      # mypy --strict on src/
 | --- | --- |
 | `make sync` | `uv sync --group dev` |
 | `make dev` | uvicorn reload on `:8000` |
+| `make test` | pytest unit suite |
 | `make migrate` | `alembic upgrade head` |
 | `make migration m="msg"` | autogenerate revision |
 | `make up` / `make down` | Compose stack |

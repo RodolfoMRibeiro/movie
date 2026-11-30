@@ -13,7 +13,7 @@ PYTHONPATH  := $(SRC)
 export PYTHONPATH
 
 .PHONY: help sync pre-commit-install \
-	dev lint format mypy \
+	dev lint format mypy test test-cov \
 	migrate migration \
 	up down build logs \
 	db db-down
@@ -35,6 +35,8 @@ help:
 	@echo "  make lint                 ruff check + format --check"
 	@echo "  make format               ruff format + check --fix"
 	@echo "  make mypy                 mypy strict on src/"
+	@echo "  make test                 pytest unit suite"
+	@echo "  make test-cov             pytest with coverage"
 	@echo
 	@echo Docker:
 	@echo "  make up                   docker compose up --build -d"
@@ -57,15 +59,21 @@ pre-commit-install: sync
 # ------------------------------------------------------------------------------
 
 lint: sync
-	$(UV) run ruff check $(SRC) alembic scripts
-	$(UV) run ruff format --check $(SRC) alembic scripts
+	$(UV) run ruff check $(SRC) alembic scripts tests
+	$(UV) run ruff format --check $(SRC) alembic scripts tests
 
 format: sync
-	$(UV) run ruff format $(SRC) alembic scripts
-	$(UV) run ruff check --fix $(SRC) alembic scripts
+	$(UV) run ruff format $(SRC) alembic scripts tests
+	$(UV) run ruff check --fix $(SRC) alembic scripts tests
 
 mypy: sync
 	$(UV) run mypy $(SRC)
+
+test: sync
+	$(UV) run pytest -m "unit"
+
+test-cov: sync
+	$(UV) run pytest -m "unit" --cov=src --cov-report=term-missing
 
 # ------------------------------------------------------------------------------
 # App / DB

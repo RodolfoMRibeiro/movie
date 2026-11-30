@@ -21,15 +21,28 @@ dev = [
     "pre-commit>=4.0.0",
     "ruff>=0.17.0",
     "mypy>=1.14.0",
+    "pytest>=8.3.0",
+    "pytest-cov>=6.0.0",
+    "httpx>=0.28.0",
 ]
 
 [tool.uv]
 package = false
 
+[tool.pytest.ini_options]
+python_files = ["test_*.py"]
+pythonpath = ["src", "tests"]
+testpaths = ["tests"]
+addopts = "-q --strict-markers --tb=short"
+markers = [
+    "unit: fast tests without external services",
+    "integration: tests that may need Docker / real Postgres",
+]
+
 [tool.ruff]
 line-length = 120
 target-version = "py312"
-src = ["src", "alembic", "scripts"]
+src = ["src", "alembic", "scripts", "tests"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP"]

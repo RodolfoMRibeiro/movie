@@ -36,10 +36,8 @@ class Person(Base):
         nullable=False,
     )
 
-    credits: Mapped[list[MovieCredit]] = relationship(
-        back_populates="person",
-        cascade="all, delete-orphan",
-    )
+    # No delete cascade — DB FK is ON DELETE RESTRICT.
+    credits: Mapped[list[MovieCredit]] = relationship(back_populates="person")
 
     def __repr__(self) -> str:
         return f"<Person id={self.id} full_name={self.full_name!r}>"

@@ -28,10 +28,8 @@ class Genre(Base):
         nullable=False,
     )
 
-    movie_links: Mapped[list[MovieGenre]] = relationship(
-        back_populates="genre",
-        cascade="all, delete-orphan",
-    )
+    # No delete cascade — DB FK is ON DELETE RESTRICT.
+    movie_links: Mapped[list[MovieGenre]] = relationship(back_populates="genre")
 
     def __repr__(self) -> str:
         return f"<Genre id={self.id} name={self.name!r}>"
